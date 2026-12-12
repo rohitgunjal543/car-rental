@@ -2,6 +2,14 @@ import { useEffect, useState } from 'react'
 import { CarFront } from 'lucide-react'
 
 const imageFiles = { sedan: '/vehicles/sedan.jpg', suv: '/vehicles/suv.jpg', hatchback: '/vehicles/hatchback.jpg', luxury: '/vehicles/luxury.jpg', sports: '/vehicles/sports.jpg' }
+const modelImages = {
+  'Maruti Suzuki Swift': '/vehicles/swift.webp',
+  'Tata Punch': '/vehicles/punch.jpeg',
+  'Hyundai Creta': '/vehicles/creta.jpg',
+  'Hyundai Grand i10 Nios': '/vehicles/grand-i10-nios.jpg',
+  'Kia Seltos': '/vehicles/kia-seltos.webp',
+  'Toyota Innova Crysta': '/vehicles/innova-crysta.jpg',
+}
 const classifyByName = name => {
   const text = String(name || '').toLowerCase()
   if (/\b(suv|x[1-7]|cr-v|creta|fortuner|harrier|tucson|thar)\b/.test(text)) return 'suv'
@@ -17,11 +25,13 @@ export function getVehicleCategory(vehicle) {
 
 export default function VehicleImage({ vehicle, className = '', sizes }) {
   const category = getVehicleCategory(vehicle)
-  const [src, setSrc] = useState(imageFiles[category])
+  const fallback = imageFiles[category]
+  const preferred = vehicle?.image || modelImages[vehicle?.vehical_name] || fallback
+  const [src, setSrc] = useState(preferred)
   const [failed, setFailed] = useState(false)
-  useEffect(() => { setSrc(imageFiles[category]); setFailed(false) }, [category])
+  useEffect(() => { setSrc(preferred); setFailed(false) }, [category, preferred])
 
   return <div className={`vehicle-image ${className}`}>
-    {failed ? <div className="vehicle-image-fallback" role="img" aria-label="Vehicle photo unavailable"><CarFront size={27}/><span>Vehicle photo</span></div> : <img src={src} alt={`${vehicle?.vehical_name || category} vehicle`} loading="eager" sizes={sizes} onError={() => { if (src !== imageFiles.sedan) setSrc(imageFiles.sedan); else setFailed(true) }}/>}
+    {failed ? <div className="vehicle-image-fallback" role="img" aria-label="Vehicle photo unavailable"><CarFront size={27}/><span>Vehicle photo</span></div> : <img src={src} alt={`${vehicle?.vehical_name || category} vehicle`} loading="eager" sizes={sizes} onError={() => { if (src !== fallback) setSrc(fallback); else setFailed(true) }}/>}
   </div>
 }

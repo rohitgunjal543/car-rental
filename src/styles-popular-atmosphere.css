@@ -1,0 +1,13 @@
+/* A quiet showroom route and moving warm light behind the Popular Cars collection. */
+.popular-section{position:relative;isolation:isolate;overflow:hidden;background-color:#fffdf9}
+.popular-section:before,.popular-section:after{content:"";position:absolute;z-index:0;inset:0;pointer-events:none}
+.popular-section:before{left:-7.5%;width:115%;opacity:.9;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1500 620' fill='none'%3E%3Cpath d='M-40 472C180 445 253 310 440 324S704 493 877 437 1101 208 1270 224 1415 323 1540 250' stroke='%23521f2b' stroke-opacity='.2' stroke-width='2.5' stroke-dasharray='2 12' stroke-linecap='round'/%3E%3Cpath d='M-40 490C180 463 253 328 440 342S704 511 877 455 1101 226 1270 242 1415 341 1540 268' stroke='%23b77a55' stroke-opacity='.23' stroke-width='2' stroke-dasharray='2 12' stroke-linecap='round'/%3E%3Ccircle cx='440' cy='333' r='6' fill='%23b77a55' fill-opacity='.45'/%3E%3Ccircle cx='877' cy='446' r='6' fill='%23521f2b' fill-opacity='.3'/%3E%3C/svg%3E");background-position:center;background-size:100% 100%;background-repeat:no-repeat;animation:popularRouteGlide 15s ease-in-out infinite alternate}
+.popular-section:after{opacity:.78;background:radial-gradient(ellipse at 18% 18%,#b77a5527 0,transparent 30%),radial-gradient(ellipse at 78% 70%,#762d451c 0,transparent 36%);background-size:140% 140%;animation:popularShowroomGlow 12s ease-in-out infinite alternate}
+.popular-section>.section-heading,.popular-section>.popular-grid,.popular-section>.sample-rates-note{position:relative;z-index:1}
+@keyframes popularRouteGlide{from{transform:translate3d(-1.5%,0,0)}to{transform:translate3d(1.5%,0,0)}}
+@keyframes popularShowroomGlow{from{transform:translate3d(-5%,0,0);opacity:.5}to{transform:translate3d(5%,0,0);opacity:.82}}
+:root[data-theme=dark] .popular-section{background-color:#171517}
+ :root[data-theme=dark] .popular-section:before{opacity:.67;filter:brightness(2.2)}
+:root[data-theme=dark] .popular-section:after{opacity:.56;background:radial-gradient(ellipse at 18% 18%,#b77a5526 0,transparent 32%),radial-gradient(ellipse at 78% 70%,#d7a78519 0,transparent 37%)}
+@media(max-width:760px){.popular-section:before{left:-30%;width:160%;opacity:.72}.popular-section:after{opacity:.56}}
+@media(prefers-reduced-motion:reduce){.popular-section:before,.popular-section:after{animation:none}}

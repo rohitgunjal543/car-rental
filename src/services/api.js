@@ -1,9 +1,18 @@
 import axios from 'axios'
+import { getCurrentRole, getSession } from './auth'
 
 export const api = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000/api/',
   timeout: 15000,
   headers: { Accept: 'application/json' },
+})
+
+api.interceptors.request.use(config => {
+  if (config.url?.startsWith('auth/admin/login/') || config.url?.startsWith('auth/customer/google/')) return config
+  const role = getCurrentRole()
+  const session = role ? getSession(role) : null
+  if (session?.access) config.headers.Authorization = `Bearer ${session.access}`
+  return config
 })
 
 const field = (name, label, type = 'text', required = false, readOnly = false) => ({ name, label, type, required, readOnly })
@@ -35,6 +44,9 @@ export function getErrorMessage(error) {
 }
 
 export async function getDashboard() { return (await api.get('dashboard/')).data }
+export async function adminLogin(email, password) { return (await api.post('auth/admin/login/', { email, password })).data }
+export async function customerGoogleLogin(idToken) { return (await api.post('auth/customer/google/', { id_token: idToken })).data }
+export async function getCurrentCustomer() { return (await api.get('auth/me/')).data }
 export async function listRecords(key, params = {}) {
   const { data } = await api.get(resources[key].path, { params })
   return { records: Array.isArray(data) ? data : data.results || [], count: data.count ?? (Array.isArray(data) ? data.length : 0), next: data.next || null, previous: data.previous || null }

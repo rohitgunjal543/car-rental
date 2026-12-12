@@ -1,0 +1,70 @@
+/* Premium floating navigation treatment for the landing page. */
+.showcase-nav{
+  position:absolute;
+  top:18px;
+  left:clamp(14px,4.5vw,68px);
+  right:clamp(14px,4.5vw,68px);
+  height:72px;
+  padding:0 clamp(18px,3vw,42px);
+  gap:clamp(16px,2.6vw,38px);
+  border:1px solid #fffdf7d9;
+  border-radius:20px;
+  background:linear-gradient(110deg,#fffaf2f5,#f7efe5eb);
+  box-shadow:0 12px 34px #3a172012,0 2px 8px #3a172009;
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+}
+.showcase-nav .drive-brand{gap:11px;font-size:12px;letter-spacing:.12em}
+.showcase-nav .brand-mark{
+  position:relative;
+  width:39px;
+  height:39px;
+  display:grid;
+  place-items:center;
+  border:1px solid #b77a5560;
+  border-radius:12px;
+  background:linear-gradient(145deg,#6b2938,#421923);
+  box-shadow:0 6px 15px #521f2b2a,inset 0 1px #fff5e52e;
+}
+.showcase-nav-links{
+  height:44px;
+  gap:3px;
+  padding:4px;
+  border:1px solid #e7dbcf;
+  border-radius:999px;
+  background:#f5eee5c9;
+  color:#675b54;
+  font-size:11px;
+  letter-spacing:.01em;
+}
+.showcase-nav-links a{height:34px;padding:0 16px;border-radius:999px}
+.showcase-nav-links a:after{display:none}
+.showcase-nav-links a:hover,.showcase-nav-links a:focus-visible{background:#fffaf4;color:#521f2b;box-shadow:0 2px 8px #3a172010}
+.showcase-actions{gap:10px}
+.showcase-actions .icon-btn{width:40px;height:40px;border-color:#e3d5c8;background:#fffaf4;color:#521f2b}
+.showcase-login{min-height:42px;padding:0 20px;gap:9px;border:1px solid #6d2938;border-radius:13px;background:linear-gradient(135deg,#6a2938,#421923);box-shadow:0 6px 15px #521f2b26,inset 0 1px #fff6e92b;font-weight:700}
+.showcase-login:hover{background:linear-gradient(135deg,#7c3546,#521f2b);box-shadow:0 9px 20px #521f2b33}
+:root[data-theme=dark] .showcase-nav{border-color:#ffffff20;background:linear-gradient(110deg,#231e20f5,#1b181aee);box-shadow:0 12px 34px #0004}
+:root[data-theme=dark] .showcase-nav-links{border-color:#ffffff18;background:#171416c9;color:#ded1c8}
+:root[data-theme=dark] .showcase-nav-links a:hover,:root[data-theme=dark] .showcase-nav-links a:focus-visible{background:#342a2d;color:#f4dfcf}
+:root[data-theme=dark] .showcase-actions .icon-btn{border-color:#ffffff22;background:#2b2426;color:#f0d9c8}
+@media(max-width:1050px) and (min-width:761px){
+  .showcase-nav{left:3vw;right:3vw;padding-inline:20px;gap:14px}
+  .showcase-nav-links{gap:1px;padding:3px}
+  .showcase-nav-links a{padding-inline:11px;font-size:10px}
+  .showcase-nav .drive-brand{gap:8px;font-size:10px}
+}
+@media(max-width:760px){
+  .showcase-nav{top:10px;left:10px;right:10px;height:60px;padding:0 13px;gap:8px;border-radius:17px}
+  .showcase-nav .drive-brand{gap:8px;font-size:10px}
+  .showcase-nav .brand-mark{width:34px;height:34px;border-radius:10px}
+  .showcase-actions{gap:6px;margin-left:auto}
+  .showcase-actions .icon-btn{width:35px;height:35px}
+  .showcase-login{min-height:35px;padding:0 13px;border-radius:11px;font-size:10px}
+  .showcase-menu{width:35px;height:35px;border:1px solid #e4d8cc;border-radius:11px;background:#fffaf4;color:#521f2b}
+  .showcase-nav-links{top:67px;left:0;right:0;height:auto;display:none;align-items:stretch;gap:5px;margin:0;padding:10px;border:1px solid #e8dcd0;border-radius:16px;background:#fffaf4;box-shadow:0 14px 30px #281d1720}
+  .showcase-nav-links.is-open{display:flex}
+  .showcase-nav-links a{height:43px;padding:0 14px;border-radius:11px;font-size:12px}
+  :root[data-theme=dark] .showcase-menu{border-color:#ffffff24;background:#2b2426;color:#f0d9c8}
+  :root[data-theme=dark] .showcase-nav-links{border-color:#ffffff20;background:#211d1f}
+}

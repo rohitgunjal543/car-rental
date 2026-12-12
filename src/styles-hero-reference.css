@@ -1,0 +1,123 @@
+﻿/* Low-contrast tire tread detail gives the hero background a quiet automotive texture. */
+.showcase-hero .hero-grain:before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  top:-12%;
+  right:-5%;
+  width:min(59vw,760px);
+  height:126%;
+  pointer-events:none;
+  opacity:.095;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 760' fill='none'%3E%3Cpath d='M576 -24C494 82 507 151 427 225S311 336 352 411 325 553 231 615 96 686 28 790' stroke='%23521f2b' stroke-width='12' stroke-linecap='butt' stroke-dasharray='17 17'/%3E%3Cpath d='M598 -20C517 86 530 155 450 229S334 340 375 415 348 557 254 619 119 690 51 794' stroke='%23b77a55' stroke-width='12' stroke-linecap='butt' stroke-dasharray='17 17'/%3E%3Cpath d='M565 -27C483 79 496 148 416 222S300 333 341 408 314 550 220 612 85 683 17 787' stroke='%23521f2b' stroke-width='5' stroke-linecap='butt' stroke-dasharray='2 32'/%3E%3Cpath d='M609 -17C528 89 541 158 461 232S345 343 386 418 359 560 265 622 130 693 62 797' stroke='%23b77a55' stroke-width='5' stroke-linecap='butt' stroke-dasharray='2 32'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:contain;
+  transform:rotate(-3deg);
+  animation:heroTireTrace 1.15s cubic-bezier(.2,.7,.25,1) both;
+}
+@keyframes heroTireTrace{from{opacity:0;transform:translate3d(26px,0,0) rotate(-1deg)}to{opacity:.095;transform:translate3d(0,0,0) rotate(-3deg)}}
+.hero-car-stage{isolation:isolate;background:radial-gradient(ellipse at 50% 50%,#e8d9c9a8 0%,#f5efe655 58%,transparent 78%)!important;border:0!important;border-radius:50%!important;box-shadow:none!important;overflow:visible}
+.hero-car-stage:before,.hero-car-stage:after{content:none!important;display:none!important}
+.hero-stage-orbit{display:block!important;z-index:0;border-color:#b77a5530;background:radial-gradient(ellipse at 50% 45%,#b77a5510 0%,transparent 68%);animation:heroOrbitReveal .9s ease-out both}
+.hero-stage-orbit-one{width:min(87%,510px)!important;top:7%!important;transform:scaleY(.58) rotate(-10deg)!important}
+.hero-stage-orbit-two{width:min(72%,420px)!important;top:15%!important;border-color:#521f2b20!important;animation-delay:.12s}
+.hero-vintage-photo-frame{position:relative;z-index:1;display:block;width:min(100%,680px);aspect-ratio:16/9;margin-top:-24px;overflow:hidden;border:1px solid #fff8ef80;border-radius:54px;clip-path:inset(0 round 54px);box-shadow:0 18px 42px #3a172025;animation:heroPhotoReveal .85s cubic-bezier(.2,.7,.25,1) both;transition:box-shadow .45s ease}
+.hero-vintage-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.hero-car-stage:hover .hero-vintage-photo{transform:scale(1.035)}
+.hero-car-stage:hover .hero-vintage-photo-frame{box-shadow:0 22px 48px #3a172033}
+@keyframes heroPhotoReveal{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes heroOrbitReveal{from{opacity:0;scale:.94}to{opacity:1;scale:1}}
+.hero-car-caption{left:5%;bottom:3%;transform:translateY(18px);text-shadow:0 1px 8px #f5efe6}
+.hero-car-caption>span{color:#521f2b;font-size:10px;letter-spacing:.19em}
+.hero-car-caption>b{color:#242020;font-size:clamp(24px,2.25vw,30px);line-height:1.18}
+.hero-route-stamp{right:-13px;top:7%;background:#521f2b;border:1px solid #b77a5566}
+.landing-intro{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:clamp(18px,5vw,64px);overflow:hidden;background:#3a1720;animation:introBackdropIn .45s ease-out both}
+.landing-intro:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 14% 82%,#b77a5535,transparent 44%),repeating-linear-gradient(135deg,transparent 0 34px,#f5efe60a 35px,transparent 36px 76px);pointer-events:none}
+.landing-intro-card{position:relative;display:grid;grid-template-columns:.91fr 1.09fr;width:min(1080px,100%);min-height:min(580px,calc(100dvh - 100px));overflow:hidden;border:1px solid #f5efe62b;border-radius:12px;background:#f5efe6;box-shadow:0 32px 100px #160b0e66;animation:introCardIn .8s cubic-bezier(.2,.7,.25,1) both}
+.landing-intro-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(30px,5.5vw,76px);color:#242020}
+.landing-intro-brand{display:flex;align-items:center;gap:7px;color:#521f2b;font:700 11px 'DM Sans',sans-serif;letter-spacing:.15em;animation:introCopyIn .6s .24s both}
+.landing-intro-brand b{font-weight:800}
+.landing-intro-brand>span{width:33px;height:33px;display:grid;place-items:center;margin-right:5px;border-radius:8px;background:#521f2b;color:#f5efe6}
+.landing-intro-kicker{display:flex;align-items:center;gap:9px;margin-top:clamp(38px,6vw,70px);color:#8a594e;font:700 9px 'DM Sans',sans-serif;letter-spacing:.17em;animation:introCopyIn .6s .34s both}
+.landing-intro-kicker i{width:6px;height:6px;border-radius:50%;background:#b77a55;box-shadow:0 0 0 4px #b77a5520}
+.landing-intro-copy h2{margin:17px 0 12px;color:#302722;font:500 clamp(32px,4.5vw,57px)/1.08 'Playfair Display',serif;letter-spacing:-.04em;animation:introCopyIn .7s .46s both}
+.landing-intro-copy h2 em{color:#762d45;font-weight:500}
+.landing-intro-copy>p{max-width:330px;margin:0;color:#766b63;font:400 13px/1.75 'DM Sans',sans-serif;animation:introCopyIn .65s .58s both}
+.landing-intro-route{display:flex;align-items:center;gap:11px;margin-top:clamp(28px,4vw,48px);color:#78675f;font:700 8px 'DM Sans',sans-serif;letter-spacing:.15em;animation:introCopyIn .65s .7s both}
+.landing-intro-route>span:first-child{display:grid;place-items:center;width:31px;height:31px;border:1px solid #b77a5570;border-radius:50%;color:#762d45}
+.landing-intro-route>i{width:42px;height:1px;background:linear-gradient(90deg,#b77a55 50%,#b77a5540 50%);background-size:12px 1px;animation:introRouteDraw .8s .8s both}
+.landing-intro-visual{position:relative;min-height:390px;overflow:hidden;background:#2b2524}
+.landing-intro-visual:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(0deg,#1c1512a8,transparent);pointer-events:none}
+.landing-intro-visual img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:center;transform:scale(1.08);animation:introImageSettle 2.6s cubic-bezier(.2,.7,.25,1) both}
+.landing-intro-visual>div{position:absolute;z-index:1;right:clamp(20px,4vw,52px);bottom:clamp(20px,4vw,48px);left:clamp(20px,4vw,52px);display:grid;gap:10px;color:#fff8ef;animation:introCopyIn .7s .68s both}
+.landing-intro-visual>div>span{font:700 8px 'DM Sans',sans-serif;letter-spacing:.19em;color:#f1d8c4}
+.landing-intro-visual>div>span i{display:inline-block;width:4px;height:4px;margin:0 5px 2px;border-radius:50%;background:#d7a278}
+.landing-intro-visual>div>b{font:500 clamp(23px,3vw,36px)/1.13 'Playfair Display',serif}
+.landing-intro-skip{position:absolute;z-index:1;top:clamp(14px,3vh,28px);right:clamp(14px,3vw,36px);display:flex;align-items:center;gap:8px;padding:10px 13px;border:1px solid #f5efe65c;border-radius:30px;background:#3a172066;color:#fff8ef;font:600 10px 'DM Sans',sans-serif;cursor:pointer;transition:background .2s,transform .2s}
+.landing-intro-skip:hover{background:#521f2b;transform:translateX(2px)}
+.landing-intro.is-leaving{animation:introBackdropOut .48s ease-in both;pointer-events:none}
+.landing-intro.is-leaving .landing-intro-card{animation:introCardOut .48s ease-in both}
+@keyframes introBackdropIn{from{opacity:0}to{opacity:1}}
+@keyframes introBackdropOut{to{opacity:0;visibility:hidden}}
+@keyframes introCardIn{from{opacity:0;transform:translateY(16px) scale(.985);clip-path:inset(7% 5% 7% 5% round 12px)}to{opacity:1;transform:translateY(0) scale(1);clip-path:inset(0 0 0 0 round 12px)}}
+@keyframes introCardOut{to{opacity:0;transform:translateY(-8px) scale(1.01)}}
+@keyframes introCopyIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes introImageSettle{from{transform:scale(1.08)}to{transform:scale(1.015)}}
+@keyframes introRouteDraw{from{width:0;opacity:.3}to{width:42px;opacity:1}}
+.showcase-hero-copy>.hero-intro-kicker,.showcase-hero-copy>.hero-intro-title,.showcase-hero-copy>.hero-intro-description,.showcase-hero-copy>.hero-intro-actions,.showcase-hero-copy>.hero-intro-proof{opacity:0;animation:heroIntroRise .72s cubic-bezier(.2,.7,.25,1) both}
+.showcase-hero-copy>.hero-intro-kicker{animation-delay:.08s}
+.showcase-hero-copy>.hero-intro-title{animation-delay:.18s}
+.showcase-hero-copy>.hero-intro-description{animation-delay:.3s}
+.showcase-hero-copy>.hero-intro-actions{animation-delay:.42s}
+.showcase-hero-copy>.hero-intro-proof{animation-delay:.54s}
+.hero-intro-kicker>span{transform-origin:left center;animation:heroIntroRule .7s .34s cubic-bezier(.2,.7,.25,1) both}
+.hero-intro-kicker>i{display:grid;place-items:center;width:18px;height:18px;margin-left:3px;border:1px solid #b77a5555;border-radius:50%;color:#b77a55;font-size:9px;font-style:normal;animation:heroIntroSpark .65s .45s ease-out both}
+@keyframes heroIntroRise{from{opacity:0;transform:translate3d(0,16px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes heroIntroRule{from{transform:scaleX(.15);opacity:.35}to{transform:scaleX(1);opacity:1}}
+@keyframes heroIntroSpark{from{opacity:0;transform:scale(.7) rotate(-25deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+:root[data-theme=dark] .hero-car-stage{background:radial-gradient(ellipse at 50% 50%,#b77a5529 0%,#521f2b10 58%,transparent 78%)!important}
+:root[data-theme=dark] .hero-car-caption{color:#f5efe6;text-shadow:0 1px 8px #171517}
+:root[data-theme=dark] .hero-car-caption>span,:root[data-theme=dark] .hero-car-caption>b{color:#f5efe6}
+@media(max-width:760px){
+  .landing-intro{padding:18px}
+  .landing-intro-card{grid-template-columns:1fr;grid-template-rows:minmax(180px,34dvh) 1fr;min-height:min(690px,calc(100dvh - 76px))}
+  .landing-intro-visual{grid-row:1;min-height:0}
+  .landing-intro-copy{grid-row:2;padding:25px clamp(23px,7vw,38px)}
+  .landing-intro-kicker{margin-top:28px}
+  .landing-intro-copy h2{font-size:clamp(29px,8vw,42px)}
+  .landing-intro-copy>p{font-size:12px}
+  .landing-intro-route{margin-top:22px}
+  .landing-intro-visual>div{bottom:20px}
+  .showcase-hero .hero-grain:before{top:30%;right:-32%;width:116%;height:75%;opacity:.075}
+  .hero-car-stage{aspect-ratio:1.28;border-radius:50%!important;min-height:0}
+  .hero-stage-orbit-one{width:92%!important;top:2%!important}
+  .hero-stage-orbit-two{width:76%!important;top:13%!important}
+  .hero-vintage-photo-frame{width:100%;margin-top:-12px;border-radius:34px;clip-path:inset(0 round 34px)}
+  .hero-car-caption{left:5%;bottom:3%;transform:translateY(10px)}
+  .hero-car-caption>span{font-size:8px;letter-spacing:.15em}
+  .hero-car-caption>b{font-size:20px;line-height:1.2}
+  .hero-route-stamp{right:4px;top:3%}
+}
+@media(prefers-reduced-motion:reduce){
+  .landing-intro{animation:none}
+  .landing-intro-card,.landing-intro-brand,.landing-intro-kicker,.landing-intro-copy h2,.landing-intro-copy>p,.landing-intro-route,.landing-intro-visual img,.landing-intro-visual>div,.landing-intro-route>i{animation:none;opacity:1;transform:none;clip-path:none}
+  .landing-intro.is-leaving,.landing-intro.is-leaving .landing-intro-card{animation:none}
+  .showcase-hero-copy>.hero-intro-kicker,.showcase-hero-copy>.hero-intro-title,.showcase-hero-copy>.hero-intro-description,.showcase-hero-copy>.hero-intro-actions,.showcase-hero-copy>.hero-intro-proof,.hero-intro-kicker>span,.hero-intro-kicker>i{animation:none;opacity:1;transform:none}
+  .showcase-hero .hero-grain:before{animation:none;transform:rotate(-3deg)}
+  .hero-stage-orbit,.hero-vintage-photo-frame{animation:none;transition:none}
+  .hero-vintage-photo{transition:none}
+  .hero-car-stage:hover .hero-vintage-photo{transform:none}
+}
+/* A single vintage-style car follows a curved route through the hero. */
+.showcase-hero{isolation:isolate}
+.hero-drive-art{position:absolute;z-index:1.5;inset:0;overflow:hidden;pointer-events:none;opacity:1}
+.showcase-hero-copy{z-index:3}
+.hero-drive-art svg{display:block;width:100%;height:100%}
+.hero-drive-route{fill:none;stroke:#b77a55;stroke-width:1.5;opacity:.16}
+.hero-drive-dashes{fill:none;stroke:#8c4b51;stroke-width:2.5;stroke-dasharray:3 17;stroke-linecap:round;opacity:.3;animation:heroDriveFlow 42s linear infinite}
+.hero-drive-car{fill:#9a624d;opacity:.82;filter:drop-shadow(0 2px 5px #521f2b30)}
+.hero-drive-car circle{fill:#522431}
+@keyframes heroDriveFlow{to{stroke-dashoffset:-260}}
+@media(max-width:760px){.hero-drive-art{opacity:.62}.hero-drive-car{opacity:.76}.hero-drive-dashes{opacity:.24}}
+@media(prefers-reduced-motion:reduce){.hero-drive-dashes{animation:none}.hero-drive-car{display:none}}

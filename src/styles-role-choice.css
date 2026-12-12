@@ -1,0 +1,66 @@
+/* Editorial access chooser with a quiet moving showroom backdrop. */
+.demo-auth-page.role-choice-page{grid-template-columns:minmax(300px,.78fr) minmax(0,1.22fr);min-height:100svh;background:#f5efe6}
+.role-choice-page .demo-auth-image{min-height:100svh;background:#3a1720}
+.role-choice-page .demo-auth-image img{opacity:.68;animation:none;transform:none}
+.role-choice-page .demo-auth-image-shade{background:linear-gradient(180deg,#28121d36 5%,#32192330 40%,#2b151fe8 100%)}
+.role-choice-page .demo-auth-image:after{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 15%,#fff2 48%,transparent 66%);transform:translateX(-110%);animation:accessLightPass 11s 1s ease-in-out infinite}
+.role-choice-page .demo-auth-image-copy{left:clamp(26px,6vw,76px);right:clamp(22px,4vw,52px);bottom:clamp(48px,9vh,92px)}
+.role-choice-page .demo-auth-image-copy>span{font-size:9px;letter-spacing:.18em;color:#edc7a9}
+.role-choice-page .demo-auth-image-copy h2{font-size:clamp(30px,3.3vw,45px);line-height:1.1}
+.role-choice-page .demo-auth-image-copy p{max-width:290px;font-size:12px;line-height:1.7}
+.role-choice-page .demo-auth-main{min-height:100svh;padding:94px clamp(28px,5.4vw,82px) 84px;background:radial-gradient(ellipse at 85% 12%,#b77a5514 0,transparent 34%),#f5efe6}
+.role-choice-page .demo-auth-main:before{content:"";position:absolute;z-index:0;top:8%;right:-18%;width:62%;aspect-ratio:1;border:1px solid #b77a5522;border-radius:50%;box-shadow:0 0 0 36px #b77a5507,0 0 0 86px #b77a5505;pointer-events:none;animation:accessAmbient 15s ease-in-out infinite alternate}
+.role-choice-page .demo-auth-back,.role-choice-page .demo-auth-card,.role-choice-page .demo-auth-footer{z-index:1}
+.role-choice-page .demo-auth-back{left:clamp(28px,5.4vw,82px);top:38px;font-size:12px}
+.role-choice-page .demo-auth-card{position:relative;width:min(720px,100%);animation:accessCardEnter .7s cubic-bezier(.2,.7,.25,1) both}
+.role-choice-page .demo-auth-card .landing-eyebrow{font-size:10px;letter-spacing:.18em}
+.role-choice-page .demo-auth-card .landing-eyebrow>span{width:30px;background:#b77a55}
+.role-choice-page .demo-auth-card h1{font-size:clamp(38px,4.2vw,56px);line-height:1.08;margin:17px 0 9px}
+.role-choice-page .demo-auth-description{max-width:560px;font-size:14px;line-height:1.7;margin-bottom:25px}
+.role-choice-page .role-choice-list{gap:12px}
+.role-choice-page .role-choice-card{gap:16px;padding:20px 19px;border-radius:10px;background:#fffdf9d9;box-shadow:0 8px 22px #3a17200a;transition:transform .24s,border-color .24s,box-shadow .24s,background .24s}
+.role-choice-page .role-choice-card:hover{transform:translateY(-3px);border-color:#b77a55a8;background:#fffdf9;box-shadow:0 14px 28px #3a172018}
+.role-choice-page .role-choice-icon{width:46px;height:46px;background:#f0e4d8}
+.role-choice-page .role-choice-card b{font-size:15px}
+.role-choice-page .role-choice-card small{font-size:11px;line-height:1.55;margin-top:5px}
+.role-choice-page .role-choice-card>svg{width:19px;height:19px;transition:transform .2s}
+.role-choice-page .role-choice-card:hover>svg{transform:translateX(4px)}
+.role-choice-page .auth-separator{gap:14px;margin:22px 0;font-size:9px}
+.role-choice-page .driver-entry-link{padding:14px;border-radius:8px;background:#ffffff50;font-size:12px;transition:background .2s,border-color .2s,transform .2s}
+.role-choice-page .driver-entry-link:hover{background:#fffdf9;border-color:#b77a55;transform:translateY(-2px)}
+.role-choice-page .demo-auth-footnote{font-size:11px;margin-top:22px}
+.role-choice-page .demo-auth-footer{font-size:9px;bottom:22px}
+@keyframes accessPhotoDrift{from{transform:scale(1.02)}to{transform:scale(1.1)}}
+@keyframes accessLightPass{0%,25%{transform:translateX(-110%);opacity:0}42%{opacity:.32}70%,100%{transform:translateX(110%);opacity:0}}
+@keyframes accessAmbient{from{transform:translate3d(0,-12px,0) scale(.96)}to{transform:translate3d(-18px,12px,0) scale(1.03)}}
+@keyframes accessCardEnter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){
+  .demo-auth-page.role-choice-page{grid-template-columns:minmax(270px,.72fr) minmax(0,1.28fr)}
+  .role-choice-page .demo-auth-main{padding-left:34px;padding-right:34px}
+  .role-choice-page .demo-auth-back{left:34px}
+}
+@media(max-width:760px){
+  .demo-auth-page.role-choice-page{display:block;min-height:100svh;padding:0}
+  .role-choice-page .demo-auth-image{display:block;position:absolute;inset:0 0 auto;height:40svh;min-height:0;padding:22px}
+  .role-choice-page .demo-auth-image img{object-position:center 52%}
+  .role-choice-page .demo-auth-image-copy{left:26px;bottom:22px;max-width:340px}
+  .role-choice-page .demo-auth-image-copy h2{font-size:30px;margin:10px 0 5px}
+  .role-choice-page .demo-auth-image-copy p{font-size:10px;margin:0}
+  .role-choice-page .demo-auth-image>.drive-brand{padding:0}
+  .role-choice-page .demo-auth-main{min-height:100svh;align-items:flex-end;padding:calc(40svh + 60px) 22px 62px}
+  .role-choice-page .demo-auth-main:before{top:10%;right:-30%;width:90%}
+  .role-choice-page .demo-auth-back{top:calc(40svh + 18px);left:22px;font-size:11px}
+  .role-choice-page .demo-auth-card h1{font-size:clamp(34px,8vw,44px)}
+  .role-choice-page .demo-auth-description{font-size:12px;margin-bottom:18px}
+  .role-choice-page .role-choice-card{padding:15px 13px;gap:12px}
+  .role-choice-page .role-choice-icon{width:40px;height:40px}
+  .role-choice-page .role-choice-card b{font-size:13px}
+  .role-choice-page .role-choice-card small{font-size:10px}
+  .role-choice-page .auth-separator{margin:17px 0}
+  .role-choice-page .driver-entry-link{padding:12px;font-size:11px}
+  .role-choice-page .demo-auth-footnote{font-size:10px;margin-top:15px}
+  .role-choice-page .demo-auth-footer{bottom:12px;font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .role-choice-page .demo-auth-image img,.role-choice-page .demo-auth-image:before,.role-choice-page .demo-auth-image:after,.role-choice-page .demo-auth-main:before,.role-choice-page .demo-auth-card{animation:none;transform:none}
+}

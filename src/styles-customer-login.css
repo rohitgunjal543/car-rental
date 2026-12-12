@@ -1,0 +1,61 @@
+/* Focused customer sign-in layout with a clear desktop split and a compact mobile card. */
+.demo-auth-page.customer-login-page{grid-template-columns:minmax(310px,.82fr) minmax(0,1.18fr);height:100svh;max-height:100svh;min-height:0;overflow:hidden;background:#f5efe6}
+.customer-login-page .demo-auth-image{height:100svh;min-height:0;background:#3a1720}
+.customer-login-page .demo-auth-image img{opacity:.7;object-position:center;animation:customerLoginPhoto 24s ease-in-out infinite alternate}
+.customer-login-page .demo-auth-image-shade{background:linear-gradient(180deg,#28121d30 5%,#32192335 42%,#2b151fe8 100%)}
+.customer-login-page .demo-auth-image-copy{left:clamp(27px,5vw,66px);right:clamp(22px,4vw,48px);bottom:clamp(45px,8vh,82px)}
+.customer-login-page .demo-auth-image-copy>span{font-size:9px;letter-spacing:.18em;color:#edc7a9}
+.customer-login-page .demo-auth-image-copy h2{font-size:clamp(31px,3.2vw,43px);line-height:1.1}
+.customer-login-page .demo-auth-image-copy p{font-size:12px;line-height:1.65}
+.customer-login-page .demo-auth-main{height:100svh;min-height:0;overflow:hidden;padding:82px clamp(26px,5vw,72px) 60px;background:radial-gradient(ellipse at 86% 10%,#b77a5514,transparent 34%),#f5efe6}
+.customer-login-page .demo-auth-main:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,#b77a5507 49%,transparent 62%);background-size:200% 100%;animation:customerLoginLight 18s ease-in-out infinite alternate}
+.customer-login-page .demo-auth-back{top:34px;left:clamp(26px,5vw,72px);font-size:12px}
+.customer-login-page .demo-auth-card{position:relative;width:min(600px,100%);padding:clamp(25px,3.4vw,42px);border:1px solid #e8ddd1;border-radius:16px;background:#fffdf9ed;box-shadow:0 22px 60px #3a172012;animation:customerLoginEnter .65s cubic-bezier(.2,.7,.25,1) both}
+.customer-login-page .demo-auth-card .landing-eyebrow{font-size:10px;letter-spacing:.17em}
+.customer-login-page .demo-auth-card .landing-eyebrow>span{width:28px;background:#b77a55}
+.customer-login-page .demo-auth-card h1{font-size:clamp(37px,4vw,49px);line-height:1.08;margin:15px 0 8px}
+.customer-login-page .demo-auth-description{font-size:13px;line-height:1.7;margin-bottom:23px}
+.customer-login-page .demo-auth-form{gap:16px}
+.customer-login-page .demo-auth-form .auth-field{font-size:12px;gap:7px}
+.customer-login-page .demo-auth-form .auth-input-wrap{min-height:50px;border-radius:8px}
+.customer-login-page .demo-auth-form .auth-input-wrap input{font-size:13px}
+.customer-login-page .demo-auth-options{font-size:11px}
+.customer-login-page .demo-auth-options button{font-size:11px}
+.customer-login-page .demo-auth-form .auth-submit{min-height:50px;border-radius:8px;font-size:13px}
+.customer-login-page .demo-auth-footnote{font-size:10px;line-height:1.5}
+.customer-login-page .demo-auth-footer{font-size:9px}
+@keyframes customerLoginPhoto{from{transform:scale(1.02)}to{transform:scale(1.09)}}
+@keyframes customerLoginLight{from{background-position:0 0}to{background-position:100% 0}}
+@keyframes customerLoginEnter{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px) and (min-width:761px){
+  .demo-auth-page.customer-login-page{grid-template-columns:minmax(270px,.72fr) minmax(0,1.28fr)}
+  .customer-login-page .demo-auth-main{padding-left:28px;padding-right:28px}
+  .customer-login-page .demo-auth-back{left:28px}
+  .customer-login-page .demo-auth-card{padding:26px}
+}
+@media(max-width:760px){
+  .demo-auth-page.customer-login-page{display:block;height:100svh;max-height:100svh;min-height:0;padding:0;overflow:hidden}
+  .customer-login-page .demo-auth-image{display:none}
+  .customer-login-page .demo-auth-main{width:100%;height:100svh;min-height:0;padding:72px 20px 42px}
+  .customer-login-page .demo-auth-main:before{opacity:.6}
+  .customer-login-page .demo-auth-back{top:29px;left:21px;font-size:11px}
+  .customer-login-page .demo-auth-card{width:min(100%,520px);max-height:100%;padding:clamp(20px,5vw,28px);border-radius:14px}
+  .customer-login-page .demo-auth-card h1{font-size:clamp(35px,9vw,43px)}
+  .customer-login-page .demo-auth-description{font-size:12px}
+  .customer-login-page .demo-auth-footer{bottom:10px}
+}
+@media(max-height:720px){
+  .customer-login-page .demo-auth-main{padding-top:68px;padding-bottom:45px}
+  .customer-login-page .demo-auth-card{padding:22px 26px}
+  .customer-login-page .demo-auth-card h1{font-size:36px;margin:10px 0 5px}
+  .customer-login-page .demo-auth-description{font-size:11px;line-height:1.5;margin-bottom:14px}
+  .customer-login-page .demo-auth-form{gap:10px}
+  .customer-login-page .demo-auth-form .auth-field{gap:5px;font-size:11px}
+  .customer-login-page .demo-auth-form .auth-input-wrap{min-height:43px}
+  .customer-login-page .demo-auth-options{font-size:10px}
+  .customer-login-page .demo-auth-form .auth-submit{min-height:44px}
+  .customer-login-page .demo-auth-footnote{margin-top:12px;font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+  .customer-login-page .demo-auth-image img,.customer-login-page .demo-auth-main:before,.customer-login-page .demo-auth-card{animation:none;transform:none}
+}

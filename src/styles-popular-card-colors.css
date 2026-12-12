@@ -1,0 +1,18 @@
+/* Give the vehicle details a distinct burgundy showroom finish against the cream section. */
+.popular-card{border-color:#d8b9aa;background:#762d45;box-shadow:0 12px 30px #3a172012}
+.popular-card:hover{box-shadow:0 20px 42px #3a172024}
+.popular-info{background:linear-gradient(145deg,#963b57 0%,#843149 58%,#70283f 100%);color:#fffaf4}
+.popular-meta{color:#f4e4dc}
+.popular-meta span:first-child{color:#f4c6a3}
+.popular-info h3{color:#fffaf4}
+.popular-specs{color:#f7e8df}
+.popular-specs span{border-color:#ffffff40;background:#ffffff12;color:#fff8f2}
+.popular-specs svg{color:#f0bd98}
+.popular-card-bottom{border-color:#ffffff45;color:#f3e1d8}
+.popular-card-bottom b{color:#fffaf0}
+.popular-card-bottom>a{background:#f1e2d4;color:#762d45}
+.popular-card-bottom>a:hover{background:#d9aa87;color:#3a1720}
+:root[data-theme=dark] .popular-card{border-color:#8c596a;background:#562b3a}
+:root[data-theme=dark] .popular-info{background:linear-gradient(145deg,#7f344c 0%,#6d2b42 72%,#582337 100%)}
+:root[data-theme=dark] .popular-specs span{background:#ffffff0a;border-color:#ffffff20}
+@media(prefers-reduced-motion:reduce){.popular-card,.popular-card-bottom>a{transition:none}}

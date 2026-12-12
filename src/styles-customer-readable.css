@@ -1,0 +1,86 @@
+/* Customer account overview and bookings use comfortable reading sizes. */
+.demo-customer .sidebar-role>span{font-size:10px;letter-spacing:.1em}
+.demo-customer .demo-sidebar nav a,.demo-customer .demo-sidebar nav>button{font-size:13px}
+.demo-customer .demo-page-heading h1{font-size:clamp(32px,3vw,40px)}
+.demo-customer .demo-page-heading p{font-size:13px;line-height:1.6}
+.demo-customer .demo-data-pill{font-size:9px}
+.demo-customer .demo-stat{gap:9px;padding:17px}
+.demo-customer .demo-stat small{font-size:11px;line-height:1.4}
+.demo-customer .demo-stat>b{font-size:clamp(19px,2vw,24px)}
+.demo-customer .demo-stat>span:last-child{font-size:10px;line-height:1.45}
+.demo-customer .demo-panel-heading>div>span{font-size:9px;letter-spacing:.1em}
+.demo-customer .demo-panel-heading h2{font-size:17px;line-height:1.3}
+.demo-customer .demo-panel-heading>a{font-size:11px}
+.demo-customer .booking-tabs{gap:9px;margin:17px 0}
+.demo-customer .booking-tabs button{gap:8px;padding:9px 13px;font-size:12px}
+.demo-customer .booking-tabs i{font-size:11px}
+.demo-customer .booking-management-card{padding:17px}
+.demo-customer .booking-summary{gap:14px;padding:13px;border-radius:7px}
+.demo-customer .booking-summary-image{width:112px;height:78px}
+.demo-customer .booking-summary-main{grid-template-columns:minmax(145px,1.15fr) minmax(130px,.9fr) minmax(190px,1.1fr);gap:13px}
+.demo-customer .booking-summary-main>div>span{font-size:10px;line-height:1.45}
+.demo-customer .booking-summary-main>div>b{font-size:15px;line-height:1.3;margin:6px 0}
+.demo-customer .booking-summary-main small{font-size:11px;line-height:1.4}
+.demo-customer .booking-summary-main small svg{width:14px;height:14px;flex:none}
+.demo-customer .booking-summary-dates{gap:17px}
+.demo-customer .booking-summary-dates>span{font-size:10px;line-height:1.4}
+.demo-customer .booking-summary-dates b{font-size:13px;line-height:1.3}
+.demo-customer .booking-summary-total span{font-size:11px;line-height:1.5}
+.demo-customer .booking-summary-total a{font-size:11px;margin-top:7px}
+.demo-customer .booking-card-footer{margin-top:13px}
+.demo-customer .booking-card-footer .button{padding:9px 11px;font-size:11px}
+.demo-customer .booking-status{padding:6px 9px;font-size:10px}
+.demo-customer .demo-empty b{font-size:15px}
+.demo-customer .demo-empty p,.demo-customer .demo-empty>span{font-size:12px;line-height:1.6}
+.demo-customer .demo-empty .button{font-size:11px}
+.demo-customer .booking-detail-vehicle span{font-size:11px}
+.demo-customer .booking-detail-vehicle b{font-size:16px}
+.demo-customer .booking-detail-vehicle small{font-size:11px}
+.demo-customer .booking-detail-grid span{font-size:11px}
+.demo-customer .booking-detail-grid b{font-size:13px}
+.demo-customer .booking-detail-grid small{font-size:11px;line-height:1.5}
+.demo-customer .booking-price-rows>div{font-size:12px}
+.demo-customer .booking-price-rows .total-line{font-size:14px}
+.demo-customer .demo-callout{font-size:11px;line-height:1.6}
+.demo-customer .demo-activity-row b{font-size:11px}
+.demo-customer .demo-activity-row small,.demo-customer .demo-activity-row time{font-size:10px;line-height:1.4}
+.demo-customer .illustrative-activity-note{font-size:10px;line-height:1.55}
+.demo-customer .favourite-preview-card span,.demo-customer .favourite-preview-card small{font-size:10px}
+.demo-customer .favourite-preview-card b{font-size:12px}
+.demo-customer .favourite-empty-inline{font-size:11px}
+@media(max-width:1050px) and (min-width:761px){
+  .demo-customer .booking-summary-main{grid-template-columns:minmax(130px,1fr) minmax(130px,.9fr);gap:10px}
+  .demo-customer .booking-summary-total{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:8px;border-top:1px solid #eee6de}
+  .demo-customer .booking-summary-total a{flex:none;margin-top:0}
+}
+@media(max-width:760px){
+  .demo-customer .demo-page-heading h1{font-size:31px}
+  .demo-customer .demo-page-heading p{font-size:12px}
+  .demo-customer .demo-stat{padding:13px;gap:7px}
+  .demo-customer .demo-stat small{font-size:10px}
+  .demo-customer .demo-stat>b{font-size:18px}
+  .demo-customer .demo-stat>span:last-child{font-size:9px}
+  .demo-customer .demo-panel{padding:14px}
+  .demo-customer .demo-panel-heading h2{font-size:16px}
+  .demo-customer .booking-summary{align-items:flex-start;gap:10px;padding:10px}
+  .demo-customer .booking-summary-image{width:84px;height:66px}
+  .demo-customer .booking-summary-main{grid-template-columns:minmax(0,1fr) auto;gap:8px}
+  .demo-customer .booking-summary-main>div>span{font-size:9px}
+  .demo-customer .booking-summary-main>div>b{font-size:13px}
+  .demo-customer .booking-summary-main small{font-size:10px}
+  .demo-customer .booking-summary-dates{grid-column:1;gap:12px}
+  .demo-customer .booking-summary-dates>span{font-size:9px}
+  .demo-customer .booking-summary-dates b{font-size:11px}
+  .demo-customer .booking-summary-total{grid-column:2;grid-row:1/3;text-align:right}
+  .demo-customer .booking-summary-total span{font-size:10px}
+  .demo-customer .booking-summary-total a{justify-content:flex-end;font-size:10px}
+  .demo-customer .booking-tabs button{font-size:11px;padding:8px 10px}
+  .demo-customer .booking-card-footer .button{font-size:10px}
+}
+@media(max-width:420px){
+  .demo-customer .booking-summary-image{width:70px;height:59px}
+  .demo-customer .booking-summary{gap:8px;padding:8px}
+  .demo-customer .booking-summary-total span{max-width:112px}
+  .demo-customer .booking-card-footer{align-items:flex-start;flex-direction:column}
+  .demo-customer .booking-card-footer>div{justify-content:flex-start}
+}

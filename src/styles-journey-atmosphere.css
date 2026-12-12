@@ -1,0 +1,17 @@
+/* Context-aware atmosphere gently animates behind the active feature stop. */
+.journey-pinned .journey-feature{isolation:isolate}
+.journey-pinned .journey-feature:before,.journey-pinned .journey-feature:after{content:"";position:absolute;z-index:0;pointer-events:none;opacity:0;transition:opacity .65s ease,transform .9s cubic-bezier(.2,.7,.25,1)}
+.journey-pinned .journey-feature:before{top:-12%;right:clamp(25px,9vw,140px);width:clamp(250px,34vw,460px);aspect-ratio:1;border:1px solid #bd8a6240;border-radius:50%;background:radial-gradient(circle at 50% 50%,#bd8a6224,transparent 62%),repeating-radial-gradient(circle at 50% 50%,transparent 0 28px,#762d4512 29px 30px,transparent 31px 51px);transform:scale(.82) rotate(-12deg)}
+.journey-pinned .journey-feature:after{top:5%;right:clamp(15px,7vw,112px);width:clamp(220px,30vw,410px);aspect-ratio:1;border:1px dashed #762d4524;border-radius:50%;transform:scale(.9) rotate(8deg)}
+.journey-pinned .journey-feature.is-current:before{opacity:.82;transform:scale(1) rotate(0);animation:journeyAmbientBreathe 7s ease-in-out infinite alternate}
+.journey-pinned .journey-feature.is-current:after{opacity:.72;transform:scale(1) rotate(0);animation:journeyAmbientOrbit 32s linear infinite}
+.journey-pinned .journey-feature[data-story-index="0"]:before{background:radial-gradient(circle at 50% 50%,#bd8a6230,transparent 57%),repeating-radial-gradient(circle at 50% 50%,transparent 0 24px,#762d4516 25px 26px,transparent 27px 43px)}
+.journey-pinned .journey-feature[data-story-index="1"]:before{background:radial-gradient(circle at 50% 50%,#bd8a6232,transparent 53%),repeating-radial-gradient(circle at 50% 50%,transparent 0 35px,#bd8a5520 36px 38px,transparent 39px 54px)}
+.journey-pinned .journey-feature[data-story-index="2"]:before{background:radial-gradient(ellipse at 50% 50%,#bd8a6225,transparent 60%),repeating-linear-gradient(0deg,transparent 0 28px,#762d4510 29px 30px,transparent 31px 52px)}
+.journey-pinned .journey-feature[data-story-index="3"]:before{background:radial-gradient(circle at 50% 50%,#bd8a6228,transparent 56%),repeating-linear-gradient(45deg,transparent 0 24px,#762d4510 25px 26px,transparent 27px 48px)}
+.journey-pinned .journey-feature[data-story-index="4"]:before{background:radial-gradient(circle at 50% 50%,#bd8a6230,transparent 52%),repeating-radial-gradient(ellipse at 50% 50%,transparent 0 20px,#bd8a5518 21px 22px,transparent 23px 39px)}
+.journey-pinned .journey-feature .journey-copy{z-index:2}
+@keyframes journeyAmbientBreathe{from{filter:brightness(.9);background-position:50% 48%}to{filter:brightness(1.12);background-position:53% 52%}}
+@keyframes journeyAmbientOrbit{to{rotate:360deg}}
+@media(max-width:640px){.journey-pinned .journey-feature:before{top:-5%;right:-40px;width:min(68vw,310px)}.journey-pinned .journey-feature:after{top:0;right:-24px;width:min(60vw,270px)}}
+@media(prefers-reduced-motion:reduce){.journey-pinned .journey-feature:before,.journey-pinned .journey-feature:after,.journey-pinned .journey-feature.is-current:before,.journey-pinned .journey-feature.is-current:after{animation:none;transition:none;transform:none;opacity:.3}.journey-pinned .journey-feature:after{opacity:.18}}

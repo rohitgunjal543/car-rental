@@ -1,0 +1,34 @@
+/* Warm route light and active milestone pulse enrich the four-step section. */
+.process-section{isolation:isolate;background-color:#f8f4ed}
+.process-section:before{content:"";position:absolute;z-index:0;inset:0;pointer-events:none;background:radial-gradient(ellipse at 18% 8%,#bd8a621c 0,transparent 31%),radial-gradient(ellipse at 86% 78%,#762d4510 0,transparent 36%);background-size:140% 140%;animation:processAmbientDrift 20s ease-in-out infinite alternate}
+.process-heading,.process-track{position:relative;z-index:1}
+.process-step-shell{isolation:isolate}
+.process-step-shell:before,.process-step-shell:after{content:"";position:absolute;z-index:0;pointer-events:none;opacity:0;transition:opacity .7s ease,transform .9s cubic-bezier(.2,.7,.25,1)}
+.process-step-shell:before{top:6%;right:4%;width:clamp(270px,38vw,500px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 50%,#bd8a6230 0,transparent 62%),repeating-radial-gradient(circle at 50% 50%,transparent 0 34px,#762d4510 35px 36px,transparent 37px 57px);transform:scale(.78) translateY(20px)}
+.process-step-shell:after{content:attr(data-step-number);top:3%;right:8%;color:#762d45;font:500 clamp(90px,16vw,210px)/1 'Playfair Display',serif;letter-spacing:-.08em;opacity:0;transform:translateY(18px) scale(.92)}
+.process-step-shell.is-active:before{opacity:.8;transform:scale(1) translateY(0);animation:processMilestoneGlow 6s ease-in-out infinite alternate}
+.process-step-shell.is-active:after{opacity:.055;transform:translateY(0) scale(1);transition-delay:.12s}
+.process-step-shell>.process-stage{position:relative;z-index:1}
+.process-waypoint{overflow:visible}
+.process-waypoint:after{content:"";position:absolute;inset:-7px;border:1px solid #bd8a6270;border-radius:50%;opacity:0;transform:scale(.72)}
+.process-step-shell.is-active .process-waypoint:after{animation:processWaypointPulse 2.8s ease-out infinite}
+.process-step-shell.is-active .process-route-progress{filter:drop-shadow(0 0 5px #bd8a6280)}
+.process-shell-calendar:before{background:radial-gradient(circle at 50% 50%,#bd8a6234 0,transparent 59%),repeating-linear-gradient(0deg,transparent 0 33px,#762d450d 34px 35px,transparent 36px 56px)}
+.process-shell-price:before{background:radial-gradient(circle at 50% 50%,#bd8a6238 0,transparent 56%),repeating-radial-gradient(circle at 50% 50%,transparent 0 27px,#bd8a5520 28px 30px,transparent 31px 48px)}
+.process-shell-confirm:before{background:radial-gradient(circle at 50% 50%,#762d4520 0,transparent 58%),repeating-linear-gradient(45deg,transparent 0 26px,#bd8a5510 27px 28px,transparent 29px 50px)}
+@keyframes processAmbientDrift{from{background-position:0 0}to{background-position:100% 100%}}
+@keyframes processMilestoneGlow{from{filter:brightness(.92);background-position:48% 50%}to{filter:brightness(1.12);background-position:54% 46%}}
+@keyframes processWaypointPulse{0%{opacity:.55;transform:scale(.8)}100%{opacity:0;transform:scale(1.75)}}
+:root[data-theme=dark] .process-section{background-color:#1a1718}
+:root[data-theme=dark] .process-section:before{background:radial-gradient(ellipse at 18% 8%,#bd8a6222 0,transparent 31%),radial-gradient(ellipse at 86% 78%,#9b526816 0,transparent 36%)}
+:root[data-theme=dark] .process-step-shell:before{filter:brightness(1.2)}
+:root[data-theme=dark] .process-step-shell:after{color:#d7a785}
+@media(max-width:640px){
+  .process-step-shell:before{top:0;right:-28px;width:min(75vw,340px)}
+  .process-step-shell:after{top:-8%;right:4%;font-size:clamp(76px,22vw,130px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .process-section:before,.process-step-shell:before,.process-step-shell.is-active:before,.process-step-shell.is-active .process-waypoint:after{animation:none}
+  .process-step-shell:before,.process-step-shell:after{transition:none;transform:none;opacity:.2}
+  .process-step-shell.is-active:after{opacity:.05}
+}
