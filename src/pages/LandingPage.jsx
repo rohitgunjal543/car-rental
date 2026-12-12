@@ -171,36 +171,6 @@ function PopularVehicleCard({car,index}) {
   </ScrollReveal>
 }
 
-function LandingIntro() {
-  const [visible,setVisible]=useState(()=>{
-    try{return !sessionStorage.getItem('rental-drive-intro-seen')&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches}
-    catch{return false}
-  })
-  const [leaving,setLeaving]=useState(false)
-  useEffect(()=>{
-    if(!visible)return
-    try{sessionStorage.setItem('rental-drive-intro-seen','1')}catch{}
-    const exitTimer=window.setTimeout(()=>setLeaving(true),1750)
-    const hideTimer=window.setTimeout(()=>setVisible(false),2220)
-    return()=>{window.clearTimeout(exitTimer);window.clearTimeout(hideTimer)}
-  },[visible])
-  if(!visible)return null
-  const skip=()=>{setLeaving(true);window.setTimeout(()=>setVisible(false),450)}
-  return <div className={`landing-intro ${leaving?'is-leaving':''}`} aria-label="Welcome to Rental Drive">
-    <div className="landing-intro-card">
-      <div className="landing-intro-copy">
-        <div className="landing-intro-brand"><span><CarFront size={19}/></span> RENTAL <b>DRIVE</b></div>
-        <div className="landing-intro-kicker"><i/> YOUR NEXT JOURNEY STARTS HERE</div>
-        <h2>Take the scenic route<br/>to <em>somewhere new.</em></h2>
-        <p>Find the right car for the plans worth making.</p>
-        <div className="landing-intro-route"><span>01</span><i/><span>CHOOSE&nbsp; Â· &nbsp;PLAN&nbsp; Â· &nbsp;DRIVE</span></div>
-      </div>
-      <div className="landing-intro-visual"><img src="/vehicles/vintage-hero.jpg" alt="Burgundy vintage car on a quiet city street"/><div><span>RENTAL DRIVE <i/> VINTAGE COLLECTION</span><b>A little more room<br/>for the open road.</b></div></div>
-    </div>
-    <button className="landing-intro-skip" onClick={skip}>Skip intro <ArrowRight size={14}/></button>
-  </div>
-}
-
 export default function LandingPage({dark,toggle}) {
   const [mobileOpen,setMobileOpen]=useState(false),[reviewIndex,setReviewIndex]=useState(0),[reviewPaused,setReviewPaused]=useState(false),[faqIndex,setFaqIndex]=useState(0)
   useEffect(()=>{
@@ -210,7 +180,7 @@ export default function LandingPage({dark,toggle}) {
   },[reviewPaused])
   
   const popular=['swift','creta','punch','i10-nios','seltos','innova-crysta'].map(id=>vehicleCatalog.find(car=>car.id===id))
-  return <><LandingIntro/><main className="showcase-page">
+  return <main className="showcase-page">
     <header className="showcase-nav"><Link to="/" className="drive-brand"><span className="brand-mark"><CarFront size={19}/></span><span>RENTAL <b>DRIVE</b></span></Link><nav className={mobileOpen?'showcase-nav-links is-open':'showcase-nav-links'}><a href="#popular" onClick={()=>setMobileOpen(false)}>Cars</a><a href="#journey" onClick={()=>setMobileOpen(false)}>Our approach</a><a href="#how-it-works" onClick={()=>setMobileOpen(false)}>How it works</a><a href="#faq" onClick={()=>setMobileOpen(false)}>FAQs</a></nav><div className="showcase-actions"><button className="icon-btn" onClick={toggle} aria-label={`Switch to ${dark?'light':'dark'} theme`}>{dark?<Sun size={17}/>:<Moon size={17}/>}</button><Link className="showcase-login" to="/login">Login <ArrowRight size={14}/></Link></div><button className="showcase-menu" aria-label={mobileOpen?'Close menu':'Open menu'} onClick={()=>setMobileOpen(value=>!value)}>{mobileOpen?<X size={20}/>:<Menu size={20}/>}</button></header>
     <section className="showcase-hero"><div className="hero-grain"/><div className="hero-drive-art" aria-hidden="true"><svg viewBox="0 0 1600 840" preserveAspectRatio="none"><path id="hero-drive-route-main" className="hero-drive-route" d="M-80 470C-15 510 165 430 350 350S640 500 820 625 1090 470 1260 365 1450 330 1680 455"/><path className="hero-drive-dashes" d="M-80 470C-15 510 165 430 350 350S640 500 820 625 1090 470 1260 365 1450 330 1680 455"/><g className="hero-drive-car"><animateMotion className="hero-drive-motion" dur="38s" repeatCount="indefinite" rotate="auto"><mpath href="#hero-drive-route-main"/></animateMotion><path d="M-21 5h42l-3-5h-7l-6-7h-15l-6 7h-3z"/><circle cx="-11" cy="6" r="3.3"/><circle cx="12" cy="6" r="3.3"/></g></svg></div><div className="showcase-hero-copy"><div className="landing-eyebrow hero-intro-kicker"><span/> THE DRIVE IS YOURS</div><h1 className="hero-intro-title">Take the scenic route<br/>to <em>somewhere new.</em></h1><p className="hero-intro-description">Find a car that suits the plan, see an honest demo price breakdown, and shape your next drive at your own pace.</p><div className="hero-buttons hero-intro-actions"><Link className="hero-cta" to="/cars">Discover the fleet <ArrowRight size={16}/></Link><a className="hero-text-link" href="#journey">See how it works <ArrowDown size={15}/></a></div><div className="hero-trust-note hero-intro-proof"><Sparkles size={15}/><span>Ten Indian-market sample vehicles</span><i/><span>Illustrative rates, clearly labelled</span></div></div><div className="showcase-hero-art"><div className="hero-car-stage"><div className="hero-stage-orbit hero-stage-orbit-one"/><div className="hero-stage-orbit hero-stage-orbit-two"/><div className="hero-car-caption"><span>RENTAL DRIVE <i/> VINTAGE COLLECTION</span><b>A classic for the open road.</b></div><div className="hero-vintage-photo-frame"><img className="hero-vintage-photo" src="/vehicles/vintage-hero.jpg" alt="Burgundy vintage car photographed in warm evening light" fetchPriority="high"/></div></div></div><a className="hero-scroll-cue" href="#popular"><span>SCROLL TO EXPLORE</span><i><ArrowDown size={14}/></i></a></section><section className="popular-section page-gutter" id="popular"><div className="section-heading"><div><div className="landing-eyebrow"><span/> A FEW GOOD MILES</div><h2>Popular cars, <em>sampled.</em></h2><p>Illustrative daily rates and representative category imagery.</p></div><Link to="/cars" className="underlined-link">Browse all 10 cars <ArrowRight size={15}/></Link></div><div className="popular-grid">{popular.map((car,index)=><PopularVehicleCard key={car.id} car={car} index={index}/>)}</div><div className="sample-rates-note"><BadgeIndianRupee size={16}/><span>Rates, specifications, and availability are illustrative sample data, not live quotations or inventory.</span></div></section>
 
@@ -224,5 +194,5 @@ export default function LandingPage({dark,toggle}) {
 
     <section className="closing-cta"><div className="cta-route-art" aria-hidden="true"><svg viewBox="0 0 1440 360" preserveAspectRatio="none"><path id="closing-drive-route" className="cta-route-guide" d="M-60 292C110 257 183 276 327 245S550 190 708 229 946 302 1108 250 1320 206 1500 244"/><path className="cta-route-dashes" d="M-60 292C110 257 183 276 327 245S550 190 708 229 946 302 1108 250 1320 206 1500 244"/><g className="cta-moving-car"><animateMotion dur="26s" repeatCount="indefinite" rotate="auto"><mpath href="#closing-drive-route"/></animateMotion><path d="M-21 5h42l-3-5h-7l-6-7h-15l-6 7h-3z"/><circle cx="-11" cy="6" r="3.3"/><circle cx="12" cy="6" r="3.3"/></g></svg></div><div className="cta-flourish"/><div className="landing-eyebrow"><span/> YOUR NEXT DRIVE STARTS HERE</div><h2>Make a little room<br/>for <em>somewhere new.</em></h2><p>Explore the sample fleet, create a local demo account, and try a full booking journey.</p><div className="cta-buttons"><Link className="cta-light-button" to="/cars">Explore sample cars <ArrowRight size={16}/></Link><Link className="cta-outline-button" to="/login">Choose a login <ArrowRight size={16}/></Link></div><small>Demo mode Â· no real reservation, payment, or identity verification.</small></section>
     <Footer/>
-  </main></>
+  </main>
 }
